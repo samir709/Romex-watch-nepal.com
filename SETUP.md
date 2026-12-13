@@ -34,6 +34,29 @@ The customer and ROMEX team can then confirm availability, delivery details and 
 
 A normal WhatsApp click-to-chat link cannot automatically attach an image file. The image URL is therefore included in the message; on a public website WhatsApp may also show a link preview.
 
+## 4. Admin
+
+Open `admin.html` and sign in using the Supabase Auth admin account.
+
+The dashboard lets you manage:
+
+- Watches
+- Collection
+- MRP
+- Discount percentage
+- Automatically calculated selling price
+- Stock
+- Product images
+- Product descriptions
+- Active/archive state
+
+The catalog is women-only, so new products are automatically saved with `gender = women`.
+
+For pricing:
+
+- Enter MRP and `0%` discount → customer price equals MRP and no MRP is crossed out.
+- Enter MRP and a percentage → selling price is calculated automatically from MRP and the percentage.
+
 ## 5. Main pages
 
 - `index.html` — ROMEX women’s storefront

@@ -416,6 +416,126 @@ button,input {
   color:#666;
   min-height:18px
 }
+.admin {
+  display:grid;
+  grid-template-columns:240px 1fr;
+  min-height:100vh;
+  background:#f4f4f1
+}
+.admin-side {
+  background:#111;
+  color:#fff;
+  padding:30px 22px
+}
+.admin-side .logo {
+  font-size:23px;
+  margin-bottom:45px
+}
+.admin-nav a {
+  display:block;
+  padding:13px 10px;
+  color:#aaa;
+  font-size:12px;
+  letter-spacing:.08em;
+  text-transform:uppercase
+}
+.admin-nav a.active,.admin-nav a:hover {
+  color:#fff;
+  background:#1c1c1c
+}
+.admin-main {
+  padding:35px
+}
+.admin-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:30px
+}
+.admin-title h1 {
+  font:500 38px 'Playfair Display',serif;
+  margin:0
+}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px
+}
+.stat {
+  background:#fff;
+  border:1px solid var(--line);
+  padding:22px
+}
+.stat small {
+  color:#777
+}
+.stat strong {
+  display:block;
+  font:500 30px 'Playfair Display',serif;
+  margin-top:8px
+}
+.panel {
+  background:#fff;
+  border:1px solid var(--line);
+  padding:22px;
+  margin-top:20px
+}
+.table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:12px
+}
+.table th,.table td {
+  text-align:left;
+  padding:13px;
+  border-bottom:1px solid var(--line)
+}
+.admin-actions {
+  display:flex;
+  gap:8px
+}
+.mini {
+  padding:8px 10px;
+  border:1px solid var(--line);
+  background:#fff;
+  cursor:pointer;
+  font-size:11px
+}
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px
+}
+.field label {
+  display:block;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  margin-bottom:7px;
+  color:#666
+}
+.field input,.field textarea,.field select {
+  width:100%;
+  padding:12px;
+  border:1px solid var(--line);
+  background:#fff
+}
+.field.full {
+  grid-column:1/-1
+}
+.notice {
+  padding:12px;
+  background:#fff6df;
+  border:1px solid #e9d7a4;
+  font-size:12px;
+  margin-bottom:20px
+}
+.empty {
+  padding:60px;
+  text-align:center;
+  border:1px dashed var(--line);
+  color:#777
+}
 @media(max-width:850px) {
   .header {
     grid-template-columns:1fr auto;
@@ -500,6 +620,37 @@ button,input {
     padding:0 12px
   }
 }
+.admin-login {
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  background:#080808;
+  padding:24px
+}
+.admin-login .panel {
+  width:min(440px,100%);
+  background:#fff;
+  padding:36px
+}
+.admin-login .brand-video {
+  margin:0 auto 24px
+}
+.admin-login label,.checkout-form label {
+  display:block;
+  margin:14px 0;
+  font-size:12px;
+  letter-spacing:.05em
+}
+.admin-login input,.checkout-form input,.checkout-form select,.checkout-form textarea,.admin-modal input,.admin-modal select,.admin-modal textarea {
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  border:1px solid #ccc;
+  padding:12px;
+  margin-top:7px;
+  font:inherit;
+  background:#fff
+}
 .checkout-layout {
   display:grid;
   grid-template-columns:1.2fr .8fr;
@@ -517,6 +668,45 @@ button,input {
   grid-template-columns:1fr 1fr;
   gap:14px
 }
+.admin-modal {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  display:grid;
+  place-items:center;
+  padding:20px;
+  z-index:100
+}
+.admin-modal>.panel {
+  width:min(680px,100%);
+  max-height:90vh;
+  overflow:auto;
+  background:#fff;
+  padding:28px
+}
+.admin-modal .mini {
+  float:right
+}
+.admin-modal h2 {
+  clear:both
+}
+.admin-modal textarea {
+  min-height:100px
+}
+.notice {
+  font-size:11px;
+  letter-spacing:.04em;
+  color:#666
+}
+.message {
+  margin-top:12px;
+  font-size:12px
+}
+.table select {
+  padding:6px;
+  border:1px solid #ccc;
+  background:#fff
+}
 @media(max-width:760px) {
   .checkout-layout {
     grid-template-columns:1fr
@@ -524,6 +714,22 @@ button,input {
   .form-grid {
     grid-template-columns:1fr
   }
+  .admin {
+    display:block!important
+  }
+  .admin-side {
+    position:static!important
+  }
+  .admin-main {
+    padding:20px!important
+  }
+  .admin-title {
+    gap:12px
+  }
+  .brand-video {
+    max-width:150px
+  }
+}
 /* ROMEX V3-style visual refinement */
 .hero-premium {
   position:relative;
@@ -1815,6 +2021,30 @@ body {
     align-items: flex-start;
   }
 }
+/* Admin readability and catalog taxonomy */
+.admin-label {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  color: #888888;
+}
+.admin-table-scroll {
+  overflow-x: auto;
+}
+.taxonomy-warning {
+  margin: 14px 0;
+  padding: 14px;
+  background: #f6f6f3;
+  border: 1px solid #dddddd;
+  color: #666666;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.taxonomy-warning strong {
+  color: #111111;
+}
+
 /* Full collection page */
 .collection-page {
   padding: 92px 0 120px;
