@@ -67,6 +67,15 @@ For pricing:
 - `admin.html` — authenticated owner dashboard
 - `about.html`, `warranty.html`, `faqs.html`, `privacy.html`, `terms.html`, `shipping.html` — company/legal information
 
+## 6. Customer reviews
+
+The review section uses the Firebase Firestore live-listener mechanism. Configure `assets/js/firebase-config.js` when the Firebase review project is ready.
+
+## 7. Hosting
+
+The `romex-site` folder is a static frontend and can be hosted on GitHub Pages or another static host. Supabase remains responsible for the product/admin data.
+
+
 ## 8. Six additional watches
 
 The six watches supplied on 2026-12-13 are included as products R-10 through R-15.

@@ -264,6 +264,97 @@
      </div>
     </div>
    </section>
+   <section class="review-section" id="reviewSection">
+    <div class="container">
+     <div class="reviews-layout-romex">
+      <div class="reviews-heading-romex">
+       <p class="eyebrow">
+        CUSTOMER LOVE
+       </p>
+       <h2>
+        What Customers Say.
+       </h2>
+       <p>
+        Share your experience with ROMEX Watch Nepal. These reviews are about
+              the shop and service, not individual products.
+       </p>
+       <div class="rating-summary-romex">
+        <div class="big-rating" id="reviewAverage">
+         0.0
+        </div>
+        <div>
+         <div class="stars" id="averageStars">
+          &star;&star;&star;&star;&star;
+         </div>
+         <p id="reviewCount">
+          0 customer reviews
+         </p>
+        </div>
+       </div>
+      </div>
+      <div class="review-form-card">
+       <h3>
+        Leave a Review
+       </h3>
+       <p class="form-note">
+        Tell us about your experience at the shop.
+       </p>
+       <form id="reviewForm">
+        <label for="reviewName">
+         Your name
+        </label>
+        <input id="reviewName" maxlength="60" name="name" placeholder="Your name" required="" type="text"/>
+        <label>
+         Rating
+        </label>
+        <div class="rating-input" role="radiogroup">
+         <input id="star5" name="rating" required="" type="radio" value="5"/>
+         <label for="star5">
+          &starf;
+         </label>
+         <input id="star4" name="rating" type="radio" value="4"/>
+         <label for="star4">
+          &starf;
+         </label>
+         <input id="star3" name="rating" type="radio" value="3"/>
+         <label for="star3">
+          &starf;
+         </label>
+         <input id="star2" name="rating" type="radio" value="2"/>
+         <label for="star2">
+          &starf;
+         </label>
+         <input id="star1" name="rating" type="radio" value="1"/>
+         <label for="star1">
+          &starf;
+         </label>
+        </div>
+        <label for="reviewText">
+         Your review
+        </label>
+        <textarea id="reviewText" maxlength="500" name="review" placeholder="How was your experience?" required="" rows="4"></textarea>
+        <button class="btn" type="submit">
+         Submit Review
+        </button>
+        <p class="review-status" id="reviewMessage">
+        </p>
+       </form>
+      </div>
+     </div>
+     <div class="review-list-wrap-romex">
+      <div class="review-list-head">
+       <h3>
+        Recent Reviews
+       </h3>
+      </div>
+      <div class="review-list" id="reviewList">
+       <div class="review-empty">
+        Be the first customer to leave a review.
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
    <section class="contact-romex" id="contact">
     <div class="container contact-romex-main-only">
      <p class="eyebrow">
@@ -410,6 +501,14 @@
   <script src="assets/js/supabase-client.js">
   </script>
   <script src="assets/js/app.js">
+  </script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js">
+  </script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js">
+  </script>
+  <script src="assets/js/firebase-config.js">
+  </script>
+  <script src="assets/js/reviews.js">
   </script>
   <script src="assets/js/home-ui.js">
   </script>
