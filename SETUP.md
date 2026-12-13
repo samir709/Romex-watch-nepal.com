@@ -17,6 +17,33 @@ Migration 003 makes the current catalog women-only and disables the old promotio
 
 Set the Supabase URL and publishable key in `assets/js/config.js`. The publishable key is intended for the browser; server secrets must never be placed in that file.
 
+## 3. Customer ordering
+
+The current storefront does not use an online payment gateway.
+
+Customers click **Buy now on WhatsApp** on a product page. The generated WhatsApp message includes:
+
+- Watch name
+- Product code
+- Current selling price
+- Quantity
+- Product page URL
+- Product image URL
+
+The customer and ROMEX team can then confirm availability, delivery details and payment/QR instructions directly in WhatsApp.
+
+A normal WhatsApp click-to-chat link cannot automatically attach an image file. The image URL is therefore included in the message; on a public website WhatsApp may also show a link preview.
+
+## 5. Main pages
+
+- `index.html` — ROMEX women’s storefront
+- `product.html` — individual watch page and WhatsApp Buy Now
+- `collection.html` — Royal Gold, Rose Classic and Silver Classic collections
+- `cart.html` — optional multi-watch selection with WhatsApp ordering
+- `checkout.html` — legacy route that now redirects the customer toward WhatsApp ordering
+- `admin.html` — authenticated owner dashboard
+- `about.html`, `warranty.html`, `faqs.html`, `privacy.html`, `terms.html`, `shipping.html` — company/legal information
+
 ## 8. Six additional watches
 
 The six watches supplied on 2026-12-13 are included as products R-10 through R-15.
