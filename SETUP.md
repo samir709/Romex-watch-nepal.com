@@ -17,3 +17,14 @@ Migration 003 makes the current catalog women-only and disables the old promotio
 
 Set the Supabase URL and publishable key in `assets/js/config.js`. The publishable key is intended for the browser; server secrets must never be placed in that file.
 
+## 8. Six additional watches
+
+The six watches supplied on 2026-12-13 are included as products R-10 through R-15.
+Their prices are Rs. 4,500, Rs. 4,000, Rs. 5,000, Rs. 3,800, Rs. 6,000 and
+Rs. 6,500 respectively. Their photos are stored under
+`assets/images/new-products/`.
+
+Run `supabase/migrations/004_add_six_new_watches.sql` in the Supabase SQL Editor
+to publish the products to the live catalog. Stock is initialized to zero because
+stock quantities were not provided; update each product's stock in the Admin
+dashboard before taking orders.
