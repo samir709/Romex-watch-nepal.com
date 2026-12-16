@@ -1,8 +1,8 @@
+
 /*
  * ROMEX homepage interactions.
- *
- * The homepage is women-only and shows three timepieces at a time.
- * The arrow controls move the rail to the next group.
+ * Women-only storefront.
+ * Includes image fallback and retry handling.
  */
 
 RomexStore.ready().then(() => {
@@ -10,35 +10,34 @@ RomexStore.ready().then(() => {
   const previous = document.getElementById('product-prev');
   const next = document.getElementById('product-next');
 
-  if (!grid) {
-    return;
+  if (!grid) return;
+
+  let displayedProducts = [];
+
+  function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[char]);
   }
 
   function collectionOf(product) {
-    const explicit = String(product.collection || '').toLowerCase().trim();
+    const explicit = String(product.collection || '')
+      .toLowerCase().trim();
 
-    if (explicit.includes('rose')) {
-      return 'rose';
-    }
+    if (explicit.includes('rose')) return 'rose';
+    if (explicit.includes('silver')) return 'silver';
+    if (explicit.includes('gold')) return 'gold';
 
-    if (explicit.includes('silver')) {
-      return 'silver';
-    }
+    const text = `${product.name || ''} ${
+      product.specs?.Strap || ''
+    } ${product.specs?.Dial || ''}`.toLowerCase();
 
-    if (explicit.includes('gold')) {
-      return 'gold';
-    }
-
-    const text = `${product.name || ''} ${product.specs?.Strap || ''} ${product.specs?.Dial || ''}`
-      .toLowerCase();
-
-    if (text.includes('rose')) {
-      return 'rose';
-    }
-
-    if (text.includes('silver')) {
-      return 'silver';
-    }
+    if (text.includes('rose')) return 'rose';
+    if (text.includes('silver')) return 'silver';
 
     return 'gold';
   }
@@ -55,19 +54,44 @@ RomexStore.ready().then(() => {
     return `<span class="now">${RomexStore.format(product.price)}</span>`;
   }
 
-  function cardMarkup(product) {
+  function cardMarkup(product, index) {
+    const images = Array.isArray(product.images)
+      ? product.images.filter(
+          image => typeof image === 'string' && image.trim()
+        )
+      : [];
+
+    const firstImage = images[0] || '';
+
     return `
       <article class="card product-rail-card">
-        <a class="card-image" href="product.html?id=${product.id}">
-          <img src="${product.images?.[0] || ''}" alt="${product.name || 'ROMEX Watch'}" loading="lazy" decoding="async">
+        <a class="card-image"
+           href="product.html?id=${encodeURIComponent(product.id)}">
+
+          <img
+            src="${escapeHTML(firstImage)}"
+            alt="${escapeHTML(product.name || 'ROMEX Watch')}"
+            data-product-index="${index}"
+            data-image-index="0"
+            loading="lazy"
+            decoding="async">
         </a>
+
         <div class="card-info">
-          <div class="card-code">${product.code || ''}</div>
-          <div class="card-title">${product.name || 'ROMEX Watch'}</div>
+          <div class="card-code">
+            ${escapeHTML(product.code || '')}
+          </div>
+
+          <div class="card-title">
+            ${escapeHTML(product.name || 'ROMEX Watch')}
+          </div>
+
           <div class="price">
             ${priceMarkup(product)}
           </div>
-          <a class="card-link" href="product.html?id=${product.id}">
+
+          <a class="card-link"
+             href="product.html?id=${encodeURIComponent(product.id)}">
             Discover watch
           </a>
         </div>
@@ -75,17 +99,83 @@ RomexStore.ready().then(() => {
     `;
   }
 
-  function render() {
-    const products = [...RomexStore.products]
-      .filter((product) => product.gender === 'women')
-      .sort((a, b) => {
-        return Number(b.featured) - Number(a.featured)
-          || new Date(a.created_at || 0) - new Date(b.created_at || 0);
-      });
+  function setupImageFallbacks() {
+    grid.querySelectorAll('img[data-product-index]').forEach(img => {
+      img.addEventListener('error', function handleImageError() {
+        const productIndex = Number(img.dataset.productIndex);
+        const product = displayedProducts[productIndex];
 
-    grid.innerHTML = products.length
-      ? products.map(cardMarkup).join('')
+        if (!product) {
+          img.style.visibility = 'hidden';
+          return;
+        }
+
+        const images = Array.isArray(product.images)
+          ? product.images.filter(
+              image => typeof image === 'string' && image.trim()
+            )
+          : [];
+
+        let imageIndex = Number(img.dataset.imageIndex || 0);
+
+        // Try the next available product image.
+        imageIndex++;
+
+        if (imageIndex < images.length) {
+          img.dataset.imageIndex = String(imageIndex);
+
+          img.src = new URL(
+            images[imageIndex],
+            document.baseURI
+          ).href;
+
+          return;
+        }
+
+        // Retry the first image once if no alternative exists.
+        if (img.dataset.retried !== 'true' && images.length) {
+          img.dataset.retried = 'true';
+
+          const retryURL = new URL(
+            images[0],
+            document.baseURI
+          );
+
+          retryURL.searchParams.set(
+            '_romex_retry',
+            String(Date.now())
+          );
+
+          img.src = retryURL.href;
+          return;
+        }
+
+        // Prevent a broken-image icon.
+        img.style.visibility = 'hidden';
+
+        console.warn(
+          'ROMEX image failed to load:',
+          product.name,
+          images
+        );
+      });
+    });
+  }
+
+  function render() {
+    displayedProducts = [...RomexStore.products]
+      .filter(product => product.gender === 'women')
+      .sort((a, b) =>
+        Number(b.featured) - Number(a.featured) ||
+        new Date(a.created_at || 0) -
+        new Date(b.created_at || 0)
+      );
+
+    grid.innerHTML = displayedProducts.length
+      ? displayedProducts.map(cardMarkup).join('')
       : '<div class="collection-empty">No timepieces in this selection yet.</div>';
+
+    setupImageFallbacks();
 
     grid.scrollLeft = 0;
     updateArrows();
@@ -99,7 +189,9 @@ RomexStore.ready().then(() => {
     }
 
     if (next) {
-      next.disabled = maxScroll <= 4 || grid.scrollLeft >= maxScroll - 4;
+      next.disabled =
+        maxScroll <= 4 ||
+        grid.scrollLeft >= maxScroll - 4;
     }
   }
 
@@ -110,16 +202,27 @@ RomexStore.ready().then(() => {
     });
   }
 
-  document.querySelectorAll('[data-collection]').forEach((button) => {
+  document.querySelectorAll('[data-collection]').forEach(button => {
     button.addEventListener('click', () => {
       const collection = button.dataset.collection;
-      window.location.href = `collection.html?collection=${encodeURIComponent(collection)}`;
+
+      window.location.href =
+        `collection.html?collection=${encodeURIComponent(collection)}`;
     });
   });
 
-  previous?.addEventListener('click', () => scrollByGroup(-1));
-  next?.addEventListener('click', () => scrollByGroup(1));
-  grid.addEventListener('scroll', updateArrows, { passive: true });
+  previous?.addEventListener('click', () => {
+    scrollByGroup(-1);
+  });
+
+  next?.addEventListener('click', () => {
+    scrollByGroup(1);
+  });
+
+  grid.addEventListener('scroll', updateArrows, {
+    passive: true
+  });
+
   window.addEventListener('resize', updateArrows);
 
   render();
