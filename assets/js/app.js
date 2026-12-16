@@ -1,9 +1,8 @@
+
 /*
  * ROMEX storefront state and Supabase product access.
- *
- * The storefront is women-only.
- * Orders are completed through WhatsApp instead of an online payment gateway.
- 
+ * Women-only storefront.
+ * Orders are completed through WhatsApp.
  */
 
 (function initializeRomexStore() {
@@ -18,54 +17,113 @@
     return `Rs. ${Number(number || 0).toLocaleString('en-NP')}`;
   }
 
+  // Match cloud products with bundled products.
+  function findLocalProduct(product, localProducts) {
+    return localProducts.find((local) =>
+      String(local.id) === String(product.id)
+    ) || localProducts.find((local) =>
+      local.code &&
+      product.code &&
+      String(local.code).toLowerCase() ===
+        String(product.code).toLowerCase()
+    );
+  }
+
+  // Preserve local images when cloud images are missing.
+  function mergeProduct(product, localProduct) {
+    const cloudImages = Array.isArray(product.images)
+      ? product.images.filter(
+          (image) => typeof image === 'string' && image.trim()
+        )
+      : [];
+
+    const localImages = Array.isArray(localProduct?.images)
+      ? localProduct.images.filter(
+          (image) => typeof image === 'string' && image.trim()
+        )
+      : [];
+
+    return {
+      ...localProduct,
+      ...product,
+      gender: 'women',
+      images: cloudImages.length ? cloudImages : localImages,
+      specs: product.specs || localProduct?.specs || {}
+    };
+  }
+
   async function load() {
     if (readyPromise) {
       return readyPromise;
     }
 
     readyPromise = (async () => {
-      if (window.RomexCloud?.ready) {
+      // Always keep a copy of the bundled catalogue.
+      const localProducts = [...baseProducts];
+
+      // Start with local products immediately.
+      products = localProducts.map((product) => ({
+        ...product,
+        gender: 'women'
+      }));
+
+      if (window.RomexCloud?.ready && window.RomexCloud?.client) {
         try {
-          const cloudRequest = RomexCloud.client
+          const cloudRequest = window.RomexCloud.client
             .from('products')
             .select('*')
             .eq('active', true)
             .order('featured', { ascending: false })
             .order('created_at', { ascending: true });
 
-          // Use bundled products if the live catalog is slow to respond.
           const result = await Promise.race([
             cloudRequest,
-            new Promise((resolve) => setTimeout(() => resolve({ data: null, error: { message: 'catalog timeout' } }), 2200))
+            new Promise((resolve) => {
+              setTimeout(() => {
+                resolve({
+                  data: null,
+                  error: { message: 'catalog timeout' }
+                });
+              }, 5000);
+            })
           ]);
 
-       
-if (!result.error && result.data?.length) {
-  const localProducts = products;
+          if (!result.error && Array.isArray(result.data)) {
+            const mergedProducts = result.data.map((product) => {
+              const localProduct = findLocalProduct(
+                product,
+                localProducts
+              );
 
-  products = result.data.map((product) => {
-    const localProduct = localProducts.find(
-      (local) => String(local.id) === String(product.id)
-    );
+              return mergeProduct(product, localProduct);
+            });
 
-    return {
-      ...localProduct,
-      ...product,
-      gender: 'women',
-      images:
-        Array.isArray(product.images) && product.images.length > 0
-          ? product.images
-          : (localProduct?.images || []),
-      specs: product.specs || localProduct?.specs || {}
-    };
-  });
-}
-
+            if (mergedProducts.length) {
+              products = mergedProducts;
+            }
+          } else if (result.error) {
+            console.warn(
+              'ROMEX cloud catalog unavailable; using bundled products.',
+              result.error
+            );
+          }
+        } catch (error) {
+          console.warn(
+            'ROMEX cloud product load failed; using bundled products.',
+            error
+          );
+        }
+      }
 
       products = products.map((product) => ({
         ...product,
-        gender: 'women'
+        gender: 'women',
+        images: Array.isArray(product.images)
+          ? product.images
+          : []
       }));
+
+      updateCartCount();
 
       return products;
     })();
@@ -74,7 +132,14 @@ if (!result.error && result.data?.length) {
   }
 
   function cart() {
-    return JSON.parse(localStorage.getItem(cartKey) || '[]');
+    try {
+      return JSON.parse(
+        localStorage.getItem(cartKey) || '[]'
+      );
+    } catch (error) {
+      console.warn('ROMEX cart could not be loaded.', error);
+      return [];
+    }
   }
 
   function setCart(items) {
@@ -83,7 +148,9 @@ if (!result.error && result.data?.length) {
   }
 
   function get(id) {
-    return products.find((product) => product.id === id);
+    return products.find(
+      (product) => String(product.id) === String(id)
+    );
   }
 
   function add(id) {
@@ -94,12 +161,17 @@ if (!result.error && result.data?.length) {
     }
 
     const items = cart();
-    const row = items.find((item) => item.id === id);
+    const row = items.find(
+      (item) => String(item.id) === String(id)
+    );
 
     if (row) {
-      row.qty = Math.min(row.qty + 1, product.stock);
+      row.qty = Math.min(
+        row.qty + 1,
+        product.stock
+      );
     } else {
-      items.push({ id, qty: 1 });
+      items.push({ id: product.id, qty: 1 });
     }
 
     setCart(items);
@@ -107,13 +179,19 @@ if (!result.error && result.data?.length) {
   }
 
   function remove(id) {
-    setCart(cart().filter((item) => item.id !== id));
+    setCart(
+      cart().filter(
+        (item) => String(item.id) !== String(id)
+      )
+    );
   }
 
   function change(id, quantity) {
     const product = get(id);
     const items = cart();
-    const row = items.find((item) => item.id === id);
+    const row = items.find(
+      (item) => String(item.id) === String(id)
+    );
 
     if (!row || !product) {
       return;
@@ -124,22 +202,29 @@ if (!result.error && result.data?.length) {
       return;
     }
 
-    row.qty = Math.min(Number(quantity), product.stock);
+    row.qty = Math.min(
+      Number(quantity),
+      product.stock
+    );
+
     setCart(items);
   }
 
   function updateCartCount() {
-    document.querySelectorAll('[data-cart-count]').forEach((element) => {
-      element.textContent = cart().reduce(
-        (total, item) => total + item.qty,
-        0
-      );
-    });
+    document.querySelectorAll('[data-cart-count]').forEach(
+      (element) => {
+        element.textContent = cart().reduce(
+          (total, item) => total + Number(item.qty || 0),
+          0
+        );
+      }
+    );
   }
 
   function subtotal() {
     return cart().reduce((total, item) => {
-      return total + (get(item.id)?.price || 0) * item.qty;
+      return total +
+        (get(item.id)?.price || 0) * item.qty;
     }, 0);
   }
 
@@ -151,11 +236,17 @@ if (!result.error && result.data?.length) {
   }
 
   function productImageUrl(product) {
-    if (!product.images?.[0]) {
+    const image = product.images?.[0];
+
+    if (!image) {
       return '';
     }
 
-    return new URL(product.images[0], window.location.href).href;
+    try {
+      return new URL(image, document.baseURI).href;
+    } catch (error) {
+      return '';
+    }
   }
 
   function whatsappOrder(product, quantity = 1) {
@@ -177,8 +268,11 @@ if (!result.error && result.data?.length) {
       'Please confirm availability and send me the payment/order instructions here on WhatsApp.'
     ].join('\n');
 
-    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+    const url =
+      `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
     window.open(url, '_blank', 'noopener');
+
     return true;
   }
 
@@ -222,8 +316,11 @@ if (!result.error && result.data?.length) {
       'Please confirm availability and send me the payment/order instructions here on WhatsApp.'
     );
 
-    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+    const url =
+      `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+
     window.open(url, '_blank', 'noopener');
+
     return true;
   }
 
@@ -240,6 +337,7 @@ if (!result.error && result.data?.length) {
     subtotal,
     whatsappOrder,
     whatsappCartOrder,
+
     get products() {
       return products;
     }
@@ -249,4 +347,5 @@ if (!result.error && result.data?.length) {
     updateCartCount();
     load();
   });
+
 })();
