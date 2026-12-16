@@ -3,6 +3,7 @@
  *
  * The storefront is women-only.
  * Orders are completed through WhatsApp instead of an online payment gateway.
+ 
  */
 
 (function initializeRomexStore() {
@@ -38,18 +39,28 @@
             new Promise((resolve) => setTimeout(() => resolve({ data: null, error: { message: 'catalog timeout' } }), 2200))
           ]);
 
-          if (!result.error && result.data?.length) {
-            products = result.data.map((product) => ({
-              ...product,
-              gender: 'women',
-              images: product.images || [],
-              specs: product.specs || {}
-            }));
-          }
-        } catch (error) {
-          console.warn('ROMEX cloud product load failed', error);
-        }
-      }
+       
+if (!result.error && result.data?.length) {
+  const localProducts = products;
+
+  products = result.data.map((product) => {
+    const localProduct = localProducts.find(
+      (local) => String(local.id) === String(product.id)
+    );
+
+    return {
+      ...localProduct,
+      ...product,
+      gender: 'women',
+      images:
+        Array.isArray(product.images) && product.images.length > 0
+          ? product.images
+          : (localProduct?.images || []),
+      specs: product.specs || localProduct?.specs || {}
+    };
+  });
+}
+
 
       products = products.map((product) => ({
         ...product,
