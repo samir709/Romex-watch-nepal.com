@@ -14,6 +14,11 @@ RomexStore.ready().then(() => {
   }
 
   function collectionOf(product) {
+    const code = String(product.code || '').toUpperCase();
+    if (['R-14', 'R-17', 'R-18', 'R-22', 'R-24'].includes(code)) {
+      return 'green';
+    }
+
     const explicit = String(product.collection || '').toLowerCase().trim();
 
     if (explicit.includes('green')) {
