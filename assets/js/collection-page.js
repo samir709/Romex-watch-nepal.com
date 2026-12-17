@@ -1,8 +1,8 @@
 /*
  * ROMEX women-only collection page.
  *
- * The three finish collections are backed by the product collection field:
- * gold, rose and silver.
+ * The finish collections are backed by the product collection field:
+ * gold, rose, silver and green.
  */
 
 RomexStore.ready().then(() => {
