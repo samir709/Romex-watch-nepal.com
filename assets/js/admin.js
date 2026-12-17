@@ -56,6 +56,7 @@ function taxonomyFields(product = {}) {
           <option value="gold" ${product.collection === 'gold' ? 'selected' : ''}>Romex Royal Gold</option>
           <option value="rose" ${product.collection === 'rose' ? 'selected' : ''}>Romex Rose Classic</option>
           <option value="silver" ${product.collection === 'silver' ? 'selected' : ''}>Romex Silver Classic</option>
+          <option value="green" ${product.collection === 'green' ? 'selected' : ''}>Emerald Green</option>
         </select>
       </label>
 
@@ -129,7 +130,7 @@ async function loadProducts() {
         <strong>${product.name}</strong><br>
         <small>${product.code}</small>
       </td>
-      <td>${product.collection || '—'}</td>
+      <td>${({ gold: 'Royal Gold', rose: 'Rose Classic', silver: 'Silver Classic', green: 'Emerald Green' })[product.collection] || '—'}</td>
       <td>${fmt(product.price)}</td>
       <td><s>${fmt(product.mrp)}</s></td>
       <td>${product.discount ? `-${product.discount}%` : '—'}</td>
