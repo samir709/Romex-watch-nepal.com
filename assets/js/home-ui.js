@@ -66,6 +66,7 @@ RomexStore.ready().then(() => {
     return `
       <article class="card product-rail-card">
         <a class="card-image"
+           style="${product.code === 'R-07' ? 'background:#000' : ''}"
            href="product.html?id=${encodeURIComponent(product.id)}">
 
           <img
@@ -74,6 +75,7 @@ RomexStore.ready().then(() => {
             data-product-index="${index}"
             data-image-index="0"
             loading="lazy"
+            fetchpriority="low"
             decoding="async">
         </a>
 
@@ -164,7 +166,7 @@ RomexStore.ready().then(() => {
 
   function render() {
     displayedProducts = [...RomexStore.products]
-      .filter(product => product.gender === 'women')
+      .filter(product => product.gender === 'women' && product.featured)
       .sort((a, b) =>
         Number(b.featured) - Number(a.featured) ||
         new Date(a.created_at || 0) -

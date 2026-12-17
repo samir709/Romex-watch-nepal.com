@@ -66,6 +66,7 @@
       const gallery = product.images.map((image, index) => `
         <button
           class="thumb"
+          style="${product.code === 'R-07' ? 'background:#000;border-color:#222' : ''}"
           onclick="document.getElementById('mainPhoto').src='${image}'"
           type="button"
         >
@@ -102,7 +103,7 @@
             ${gallery}
           </div>
 
-          <div class="main-photo">
+          <div class="main-photo" style="${product.code === 'R-07' ? 'background:#000' : ''}">
             <img
               id="mainPhoto"
               src="${product.images[0]}"

@@ -117,7 +117,7 @@ window.ROMEX_PRODUCTS = [
   {
     id:'romex-11', code:'R-11', name:"Romex Gold Champagne Dial", collection:'gold', gender:'women',
     mrp:4000, price:4000, stock:0, discount:0, featured:false,
-    images:["assets/images/new-products/watch-2-2.webp", "assets/images/new-products/watch-2-1.webp"],
+    images:["assets/images/new-products/watch-2-1.webp", "assets/images/new-products/watch-2-2.webp"],
     specs:{},
     description:"A gold-tone bracelet and warm champagne dial create a classic look."
   },
@@ -125,7 +125,7 @@ window.ROMEX_PRODUCTS = [
   {
     id:'romex-12', code:'R-12', name:"Romex Two-Tone White Dial", collection:'gold', gender:'women',
     mrp:5000, price:5000, stock:0, discount:0, featured:false,
-    images:["assets/images/new-products/watch-3-2.webp", "assets/images/new-products/watch-3-1.webp", "assets/images/new-products/watch-3-3.webp"],
+    images:["assets/images/new-products/watch-3-1.webp", "assets/images/new-products/watch-3-2.webp", "assets/images/new-products/watch-3-3.webp"],
     specs:{},
     description:"A two-tone bracelet paired with a clean white dial."
   },
@@ -141,7 +141,7 @@ window.ROMEX_PRODUCTS = [
   {
     id:'romex-14', code:'R-14', name:"Romex Gold Green Dial", collection:'gold', gender:'women',
     mrp:6000, price:6000, stock:0, discount:0, featured:false,
-    images:["assets/images/new-products/watch-5-2.webp", "assets/images/new-products/watch-5-1.webp"],
+    images:["assets/images/new-products/watch-5-1.webp", "assets/images/new-products/watch-5-2.webp"],
     specs:{},
     description:"A gold-tone bracelet paired with a distinctive green dial."
   },
@@ -149,8 +149,88 @@ window.ROMEX_PRODUCTS = [
   {
     id:'romex-15', code:'R-15', name:"Romex Two-Tone Classic Dial", collection:'gold', gender:'women',
     mrp:6500, price:6500, stock:0, discount:0, featured:false,
-    images:["assets/images/new-products/watch-6-2.webp", "assets/images/new-products/watch-6-1.webp"],
+    images:["assets/images/new-products/watch-6-1.webp", "assets/images/new-products/watch-6-2.webp"],
     specs:{},
     description:"A two-tone bracelet and light dial for a versatile everyday style."
+  },
+
+  {
+    id:'romex-16', code:'R-16', name:'Romex New Arrival R-16', collection:'gold', gender:'women',
+    mrp:5500, price:5500, stock:0, discount:0, featured:false,
+    images:["assets/images/new-products/watch-7-1.webp","assets/images/new-products/watch-7-2.webp"],
+    specs:{},
+    description:"A new ROMEX women's timepiece."
+  },
+
+  {
+    id:'romex-17', code:'R-17', name:'Romex Green Dial R-17', collection:'green', gender:'women',
+    mrp:5800, price:5800, stock:0, discount:0, featured:false,
+    images:["assets/images/new-products/watch-8-1.webp","assets/images/new-products/watch-8-2.webp"],
+    specs:{},
+    description:"A distinctive green-dial ROMEX timepiece."
+  },
+
+  {
+    id:'romex-18', code:'R-18', name:'Romex Green Dial R-18', collection:'green', gender:'women',
+    mrp:3800, price:3800, stock:0, discount:0, featured:false,
+    images:["assets/images/new-products/watch-9-1.webp"],
+    specs:{},
+    description:"A distinctive green-dial ROMEX timepiece."
+  },
+
+  {
+    id:'romex-19', code:'R-19', name:'Romex New Arrival R-19', collection:'gold', gender:'women',
+    mrp:4500, price:4500, stock:0, discount:0, featured:false,
+    images:["assets/images/new-products/watch-10-1.webp","assets/images/new-products/watch-10-2.webp","assets/images/new-products/watch-10-3.webp"],
+    specs:{},
+    description:"A new ROMEX women's timepiece."
+  },
+
+  {
+    id:'romex-20', code:'R-20', name:'Romex New Arrival R-20', collection:'gold', gender:'women',
+    mrp:3800, price:3800, stock:0, discount:0, featured:false,
+    images:["assets/images/new-products/watch-11-1.webp","assets/images/new-products/watch-11-2.webp"],
+    specs:{},
+    description:"A new ROMEX women's timepiece."
+  },
+
+  {
+    id:'romex-21', code:'R-21', name:'Romex New Arrival R-21', collection:'gold', gender:'women',
+    mrp:5500, price:5500, stock:0, discount:0, featured:false,
+    images:["assets/images/new-products/watch-12-1.webp","assets/images/new-products/watch-12-2.webp"],
+    specs:{},
+    description:"A new ROMEX women's timepiece."
+  },
+
+  {
+    id:'romex-22', code:'R-22', name:'Romex Green Dial R-22', collection:'green', gender:'women',
+    mrp:6000, price:6000, stock:0, discount:0, featured:false,
+    images:["assets/images/new-products/watch-13-1.webp","assets/images/new-products/watch-13-2.webp"],
+    specs:{},
+    description:"A distinctive green-dial ROMEX timepiece."
+  },
+
+  {
+    id:'romex-23', code:'R-23', name:'Romex New Arrival R-23', collection:'gold', gender:'women',
+    mrp:4800, price:4800, stock:0, discount:0, featured:false,
+    images:["assets/images/new-products/watch-14-1.webp","assets/images/new-products/watch-14-2.webp"],
+    specs:{},
+    description:"A new ROMEX women's timepiece."
+  },
+
+  {
+    id:'romex-24', code:'R-24', name:'Romex Green Dial R-24', collection:'green', gender:'women',
+    mrp:4000, price:4000, stock:0, discount:0, featured:false,
+    images:["assets/images/new-products/watch-15-1.webp","assets/images/new-products/watch-15-2.webp"],
+    specs:{},
+    description:"A distinctive green-dial ROMEX timepiece."
+  },
+
+  {
+    id:'romex-25', code:'R-25', name:'Romex New Arrival R-25', collection:'gold', gender:'women',
+    mrp:4500, price:4500, stock:0, discount:0, featured:false,
+    images:["assets/images/new-products/watch-16-1.webp","assets/images/new-products/watch-16-2.webp"],
+    specs:{},
+    description:"A new ROMEX women's timepiece."
   }
 ];
