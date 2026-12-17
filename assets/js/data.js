@@ -142,8 +142,8 @@ window.ROMEX_PRODUCTS = [
     id:'romex-14', code:'R-14', name:"Hume Gold Green", collection:'green', gender:'women',
     mrp:6000, price:6000, stock:0, discount:0, featured:false,
     images:["assets/images/new-products/watch-5-2.webp", "assets/images/new-products/watch-5-1.webp"],
-    specs:{},
-    description:"A gold-tone bracelet paired with a distinctive green dial."
+    specs:{Movement:'Quartz',Case:'Stainless steel',Strap:'Gold-tone bracelet',Dial:'Green sunray'},
+    description:"A deep green sunray dial with a polished gold-tone bracelet."
   },
 
   {
@@ -166,16 +166,16 @@ window.ROMEX_PRODUCTS = [
     id:'romex-17', code:'R-17', name:'Hume Green Classic', collection:'green', gender:'women',
     mrp:5800, price:5800, stock:0, discount:0, featured:false,
     images:["assets/images/new-products/watch-8-1.webp","assets/images/new-products/watch-8-2.webp"],
-    specs:{},
-    description:"A distinctive green-dial ROMEX timepiece."
+    specs:{Movement:'Quartz',Case:'Stainless steel',Strap:'Gold-tone bracelet',Dial:'Green'},
+    description:"A clean green dial paired with a bright gold-tone bracelet."
   },
 
   {
     id:'romex-18', code:'R-18', name:'Romex Green Crystal', collection:'green', gender:'women',
     mrp:3800, price:3800, stock:0, discount:0, featured:false,
     images:["assets/images/new-products/watch-9-1.webp"],
-    specs:{},
-    description:"A distinctive green-dial ROMEX timepiece."
+    specs:{Movement:'Quartz',Case:'Stainless steel',Strap:'Gold-tone bracelet',Dial:'Green with crystal markers'},
+    description:"A rich green dial with crystal hour markers and a gold-tone bracelet."
   },
 
   {
@@ -206,8 +206,8 @@ window.ROMEX_PRODUCTS = [
     id:'romex-22', code:'R-22', name:'Geneva Green Square', collection:'green', gender:'women',
     mrp:6000, price:6000, stock:0, discount:0, featured:false,
     images:["assets/images/new-products/watch-13-1.webp","assets/images/new-products/watch-13-2.webp"],
-    specs:{},
-    description:"A distinctive green-dial ROMEX timepiece."
+    specs:{Movement:'Quartz',Case:'Square stainless steel',Strap:'Gold-tone bracelet',Dial:'Green'},
+    description:"A square green dial with a matching gold-tone bracelet."
   },
 
   {
@@ -222,8 +222,8 @@ window.ROMEX_PRODUCTS = [
     id:'romex-24', code:'R-24', name:'Romex Emerald Classic', collection:'green', gender:'women',
     mrp:4000, price:4000, stock:0, discount:0, featured:false,
     images:["assets/images/new-products/watch-15-1.webp","assets/images/new-products/watch-15-2.webp"],
-    specs:{},
-    description:"A distinctive green-dial ROMEX timepiece."
+    specs:{Movement:'Quartz',Case:'Stainless steel',Strap:'Gold-tone bracelet',Dial:'Green sunray'},
+    description:"A simple green sunray dial finished with a curved gold-tone bracelet."
   },
 
   {
