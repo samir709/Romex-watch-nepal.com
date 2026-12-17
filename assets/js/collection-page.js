@@ -8,6 +8,7 @@
 RomexStore.ready().then(() => {
   const grid = document.getElementById('collection-page-grid');
   const filters = document.querySelectorAll('[data-filter]');
+  const heading = document.querySelector('.collection-page-head h1');
 
   if (!grid) {
     return;
@@ -113,6 +114,17 @@ RomexStore.ready().then(() => {
         button.dataset.filter === activeFilter
       );
     });
+
+    if (heading) {
+      const titles = {
+        all: 'All timepieces.',
+        gold: 'Royal Gold.',
+        rose: 'Rose Classic.',
+        silver: 'Silver Classic.',
+        green: 'Emerald Green.'
+      };
+      heading.textContent = titles[activeFilter];
+    }
 
     render(activeFilter);
   }
