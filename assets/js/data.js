@@ -139,9 +139,9 @@ window.ROMEX_PRODUCTS = [
   },
 
   {
-    id:'romex-14', code:'R-14', name:"Romex Gold Green Dial", collection:'green', gender:'women',
+    id:'romex-14', code:'R-14', name:"Hume Gold Green", collection:'green', gender:'women',
     mrp:6000, price:6000, stock:0, discount:0, featured:false,
-    images:["assets/images/new-products/watch-5-1.webp", "assets/images/new-products/watch-5-2.webp"],
+    images:["assets/images/new-products/watch-5-2.webp", "assets/images/new-products/watch-5-1.webp"],
     specs:{},
     description:"A gold-tone bracelet paired with a distinctive green dial."
   },
@@ -163,7 +163,7 @@ window.ROMEX_PRODUCTS = [
   },
 
   {
-    id:'romex-17', code:'R-17', name:'Romex Green Dial R-17', collection:'green', gender:'women',
+    id:'romex-17', code:'R-17', name:'Hume Green Classic', collection:'green', gender:'women',
     mrp:5800, price:5800, stock:0, discount:0, featured:false,
     images:["assets/images/new-products/watch-8-1.webp","assets/images/new-products/watch-8-2.webp"],
     specs:{},
@@ -171,7 +171,7 @@ window.ROMEX_PRODUCTS = [
   },
 
   {
-    id:'romex-18', code:'R-18', name:'Romex Green Dial R-18', collection:'green', gender:'women',
+    id:'romex-18', code:'R-18', name:'Romex Green Crystal', collection:'green', gender:'women',
     mrp:3800, price:3800, stock:0, discount:0, featured:false,
     images:["assets/images/new-products/watch-9-1.webp"],
     specs:{},
@@ -203,7 +203,7 @@ window.ROMEX_PRODUCTS = [
   },
 
   {
-    id:'romex-22', code:'R-22', name:'Romex Green Dial R-22', collection:'green', gender:'women',
+    id:'romex-22', code:'R-22', name:'Geneva Green Square', collection:'green', gender:'women',
     mrp:6000, price:6000, stock:0, discount:0, featured:false,
     images:["assets/images/new-products/watch-13-1.webp","assets/images/new-products/watch-13-2.webp"],
     specs:{},
@@ -219,7 +219,7 @@ window.ROMEX_PRODUCTS = [
   },
 
   {
-    id:'romex-24', code:'R-24', name:'Romex Green Dial R-24', collection:'green', gender:'women',
+    id:'romex-24', code:'R-24', name:'Romex Emerald Classic', collection:'green', gender:'women',
     mrp:4000, price:4000, stock:0, discount:0, featured:false,
     images:["assets/images/new-products/watch-15-1.webp","assets/images/new-products/watch-15-2.webp"],
     specs:{},
