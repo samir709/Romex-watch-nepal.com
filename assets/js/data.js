@@ -139,7 +139,7 @@ window.ROMEX_PRODUCTS = [
   },
 
   {
-    id:'romex-14', code:'R-14', name:"Romex Gold Green Dial", collection:'gold', gender:'women',
+    id:'romex-14', code:'R-14', name:"Romex Gold Green Dial", collection:'green', gender:'women',
     mrp:6000, price:6000, stock:0, discount:0, featured:false,
     images:["assets/images/new-products/watch-5-1.webp", "assets/images/new-products/watch-5-2.webp"],
     specs:{},
