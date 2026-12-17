@@ -117,7 +117,7 @@ window.ROMEX_PRODUCTS = [
   {
     id:'romex-11', code:'R-11', name:"Romex Gold Champagne Dial", collection:'gold', gender:'women',
     mrp:4000, price:4000, stock:0, discount:0, featured:false,
-    images:["assets/images/new-products/watch-2-2.webp", "assets/images/new-products/watch-2-1.webp"],
+    images:["assets/images/new-products/watch-2-1.webp", "assets/images/new-products/watch-2-2.webp"],
     specs:{},
     description:"A gold-tone bracelet and warm champagne dial create a classic look."
   },
@@ -125,7 +125,7 @@ window.ROMEX_PRODUCTS = [
   {
     id:'romex-12', code:'R-12', name:"Romex Two-Tone White Dial", collection:'gold', gender:'women',
     mrp:5000, price:5000, stock:0, discount:0, featured:false,
-    images:["assets/images/new-products/watch-3-2.webp", "assets/images/new-products/watch-3-1.webp", "assets/images/new-products/watch-3-3.webp"],
+    images:["assets/images/new-products/watch-3-1.webp", "assets/images/new-products/watch-3-2.webp", "assets/images/new-products/watch-3-3.webp"],
     specs:{},
     description:"A two-tone bracelet paired with a clean white dial."
   },
@@ -141,7 +141,7 @@ window.ROMEX_PRODUCTS = [
   {
     id:'romex-14', code:'R-14', name:"Romex Gold Green Dial", collection:'gold', gender:'women',
     mrp:6000, price:6000, stock:0, discount:0, featured:false,
-    images:["assets/images/new-products/watch-5-2.webp", "assets/images/new-products/watch-5-1.webp"],
+    images:["assets/images/new-products/watch-5-1.webp", "assets/images/new-products/watch-5-2.webp"],
     specs:{},
     description:"A gold-tone bracelet paired with a distinctive green dial."
   },
@@ -149,7 +149,7 @@ window.ROMEX_PRODUCTS = [
   {
     id:'romex-15', code:'R-15', name:"Romex Two-Tone Classic Dial", collection:'gold', gender:'women',
     mrp:6500, price:6500, stock:0, discount:0, featured:false,
-    images:["assets/images/new-products/watch-6-2.webp", "assets/images/new-products/watch-6-1.webp"],
+    images:["assets/images/new-products/watch-6-1.webp", "assets/images/new-products/watch-6-2.webp"],
     specs:{},
     description:"A two-tone bracelet and light dial for a versatile everyday style."
   },
