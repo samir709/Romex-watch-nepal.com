@@ -9,6 +9,9 @@ RomexStore.ready().then(() => {
   const grid = document.getElementById('product-grid');
   const previous = document.getElementById('product-prev');
   const next = document.getElementById('product-next');
+  const greenGrid = document.getElementById('green-product-grid');
+  const greenPrevious = document.getElementById('green-prev');
+  const greenNext = document.getElementById('green-next');
 
   if (!grid) return;
 
@@ -28,6 +31,8 @@ RomexStore.ready().then(() => {
     const explicit = String(product.collection || '')
       .toLowerCase().trim();
 
+    if (['R-14', 'R-17', 'R-18', 'R-22', 'R-24'].includes(String(product.code || '').toUpperCase())) return 'green';
+    if (explicit.includes('green')) return 'green';
     if (explicit.includes('rose')) return 'rose';
     if (explicit.includes('silver')) return 'silver';
     if (explicit.includes('gold')) return 'gold';
@@ -164,6 +169,27 @@ RomexStore.ready().then(() => {
     });
   }
 
+  function renderGreenCollection() {
+    if (!greenGrid) return;
+    const greenProducts = [...RomexStore.products]
+      .filter(product => product.gender === 'women' && collectionOf(product) === 'green')
+      .sort((a, b) => Number(b.featured) - Number(a.featured)
+        || String(a.code || '').localeCompare(String(b.code || '')));
+
+    greenGrid.innerHTML = greenProducts.length
+      ? greenProducts.map(cardMarkup).join('')
+      : '<div class="collection-empty">Green dial watches will appear here soon.</div>';
+
+    updateGreenArrows();
+  }
+
+  function updateGreenArrows() {
+    if (!greenGrid) return;
+    const maxScroll = greenGrid.scrollWidth - greenGrid.clientWidth;
+    if (greenPrevious) greenPrevious.disabled = greenGrid.scrollLeft <= 4;
+    if (greenNext) greenNext.disabled = maxScroll <= 4 || greenGrid.scrollLeft >= maxScroll - 4;
+  }
+
   function render() {
     displayedProducts = [...RomexStore.products]
       .filter(product => product.gender === 'women' && product.featured)
@@ -208,6 +234,14 @@ RomexStore.ready().then(() => {
     button.addEventListener('click', () => {
       const collection = button.dataset.collection;
 
+      if (collection === 'green') {
+        document.getElementById('green-dial-products')?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+        return;
+      }
+
       window.location.href =
         `collection.html?collection=${encodeURIComponent(collection)}`;
     });
@@ -225,7 +259,23 @@ RomexStore.ready().then(() => {
     passive: true
   });
 
-  window.addEventListener('resize', updateArrows);
+  greenPrevious?.addEventListener('click', () => {
+    greenGrid.scrollBy({ left: -greenGrid.clientWidth, behavior: 'smooth' });
+  });
+  greenNext?.addEventListener('click', () => {
+    greenGrid.scrollBy({ left: greenGrid.clientWidth, behavior: 'smooth' });
+  });
+  greenGrid?.addEventListener('scroll', updateGreenArrows, { passive: true });
+
+  window.addEventListener('resize', () => {
+    updateArrows();
+    updateGreenArrows();
+  });
 
   render();
+  renderGreenCollection();
+  window.addEventListener('romex:catalog-updated', () => {
+    render();
+    renderGreenCollection();
+  });
 });
