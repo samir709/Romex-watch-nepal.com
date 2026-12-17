@@ -16,6 +16,10 @@ RomexStore.ready().then(() => {
   function collectionOf(product) {
     const explicit = String(product.collection || '').toLowerCase().trim();
 
+    if (explicit.includes('green')) {
+      return 'green';
+    }
+
     if (explicit.includes('rose')) {
       return 'rose';
     }
@@ -78,7 +82,7 @@ RomexStore.ready().then(() => {
     let products = [...RomexStore.products]
       .filter((product) => product.gender === 'women');
 
-    if (['gold', 'rose', 'silver'].includes(filter)) {
+    if (['gold', 'rose', 'silver', 'green'].includes(filter)) {
       products = products.filter(
         (product) => collectionOf(product) === filter
       );
@@ -95,7 +99,7 @@ RomexStore.ready().then(() => {
   }
 
   function setFilter(filter) {
-    const validFilters = ['all', 'gold', 'rose', 'silver'];
+    const validFilters = ['all', 'gold', 'rose', 'silver', 'green'];
     const activeFilter = validFilters.includes(filter) ? filter : 'all';
 
     filters.forEach((button) => {
