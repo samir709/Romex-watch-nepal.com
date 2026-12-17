@@ -2827,3 +2827,14 @@ body {
   object-fit: contain;
   object-position: center;
 }
+
+
+/* Four-card collection row, including the Green Dial finish. */
+@media (min-width: 1101px) {
+  .collection-grid-romex {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.collection-green .collection-copy-romex {
+  background: #e8eee8;
+}
