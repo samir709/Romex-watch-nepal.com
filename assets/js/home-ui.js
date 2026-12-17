@@ -166,7 +166,7 @@ RomexStore.ready().then(() => {
 
   function render() {
     displayedProducts = [...RomexStore.products]
-      .filter(product => product.gender === 'women')
+      .filter(product => product.gender === 'women' && product.featured)
       .sort((a, b) =>
         Number(b.featured) - Number(a.featured) ||
         new Date(a.created_at || 0) -
