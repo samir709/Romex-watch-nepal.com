@@ -61,7 +61,7 @@ For pricing:
 
 - `index.html` — ROMEX women’s storefront
 - `product.html` — individual watch page and WhatsApp Buy Now
-- `collection.html` — Royal Gold, Rose Classic and Silver Classic collections
+- `collection.html` — Royal Gold, Rose Classic, Silver Classic and Emerald Green collections
 - `cart.html` — optional multi-watch selection with WhatsApp ordering
 - `checkout.html` — legacy route that now redirects the customer toward WhatsApp ordering
 - `admin.html` — authenticated owner dashboard
@@ -87,3 +87,11 @@ Run `supabase/migrations/004_add_six_new_watches.sql` in the Supabase SQL Editor
 to publish the products to the live catalog. Stock is initialized to zero because
 stock quantities were not provided; update each product's stock in the Admin
 dashboard before taking orders.
+
+
+## 9. Emerald Green collection
+
+The Emerald Green collection contains R-14, R-17, R-18, R-22 and R-24. Run
+`supabase/migrations/005_emerald_green_collection.sql` in the Supabase SQL
+Editor to allow the green collection value and sync these five watches to the
+live product catalog. The ROMEX Admin collection selector includes Emerald Green.
