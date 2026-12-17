@@ -12,6 +12,7 @@
 
   let products = [...baseProducts];
   let readyPromise = null;
+  let cloudRefreshPromise = null;
 
   function format(number) {
     return `Rs. ${Number(number || 0).toLocaleString('en-NP')}`;
@@ -52,81 +53,73 @@
     };
   }
 
-  async function load() {
-    if (readyPromise) {
-      return readyPromise;
+  // Render the bundled catalogue immediately; refresh cloud data in the background.
+  function refreshCloudCatalog() {
+    if (cloudRefreshPromise || !window.RomexCloud?.ready || !window.RomexCloud?.client) {
+      return cloudRefreshPromise;
     }
 
-    readyPromise = (async () => {
-      // Always keep a copy of the bundled catalogue.
-      const localProducts = [...baseProducts];
+    cloudRefreshPromise = (async () => {
+      let timeoutId;
 
-      // Start with local products immediately.
-      products = localProducts.map((product) => ({
-        ...product,
-        gender: 'women'
-      }));
+      try {
+        const cloudRequest = window.RomexCloud.client
+          .from('products')
+          .select('*')
+          .eq('active', true)
+          .order('featured', { ascending: false })
+          .order('created_at', { ascending: true });
 
-      if (window.RomexCloud?.ready && window.RomexCloud?.client) {
-        try {
-          const cloudRequest = window.RomexCloud.client
-            .from('products')
-            .select('*')
-            .eq('active', true)
-            .order('featured', { ascending: false })
-            .order('created_at', { ascending: true });
+        const result = await Promise.race([
+          cloudRequest,
+          new Promise((resolve) => {
+            timeoutId = setTimeout(() => {
+              resolve({ data: null, error: { message: 'catalog timeout' } });
+            }, 5000);
+          })
+        ]);
 
-          const result = await Promise.race([
-            cloudRequest,
-            new Promise((resolve) => {
-              setTimeout(() => {
-                resolve({
-                  data: null,
-                  error: { message: 'catalog timeout' }
-                });
-              }, 5000);
-            })
-          ]);
+        if (!result.error && Array.isArray(result.data)) {
+          const mergedProducts = result.data.map((product) => {
+            const localProduct = findLocalProduct(product, baseProducts);
+            return mergeProduct(product, localProduct);
+          });
 
-          if (!result.error && Array.isArray(result.data)) {
-            const mergedProducts = result.data.map((product) => {
-              const localProduct = findLocalProduct(
-                product,
-                localProducts
-              );
-
-              return mergeProduct(product, localProduct);
-            });
-
-            if (mergedProducts.length) {
-              products = mergedProducts;
-            }
-          } else if (result.error) {
-            console.warn(
-              'ROMEX cloud catalog unavailable; using bundled products.',
-              result.error
-            );
+          if (mergedProducts.length) {
+            products = mergedProducts.map((product) => ({
+              ...product,
+              gender: 'women',
+              images: Array.isArray(product.images) ? product.images : []
+            }));
+            updateCartCount();
+            window.dispatchEvent(new CustomEvent('romex:catalog-updated', {
+              detail: { products }
+            }));
           }
-        } catch (error) {
-          console.warn(
-            'ROMEX cloud product load failed; using bundled products.',
-            error
-          );
+        } else if (result.error) {
+          console.warn('ROMEX cloud catalog unavailable; using bundled products.', result.error);
         }
+      } catch (error) {
+        console.warn('ROMEX cloud product refresh failed; using bundled products.', error);
+      } finally {
+        clearTimeout(timeoutId);
       }
+    })();
 
-      products = products.map((product) => ({
+    return cloudRefreshPromise;
+  }
+
+  function load() {
+    if (!readyPromise) {
+      products = baseProducts.map((product) => ({
         ...product,
         gender: 'women',
-        images: Array.isArray(product.images)
-          ? product.images
-          : []
+        images: Array.isArray(product.images) ? product.images : []
       }));
-
       updateCartCount();
-
-      return products;
-    })();
+      readyPromise = Promise.resolve(products);
+      refreshCloudCatalog();
+    }
 
     return readyPromise;
   }
