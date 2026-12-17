@@ -48,7 +48,9 @@
       ...localProduct,
       ...product,
       gender: 'women',
-      images: cloudImages.length ? cloudImages : localImages,
+      images: ['R-11', 'R-12', 'R-14', 'R-15'].includes(String(product.code || '').toUpperCase()) && localImages.length
+        ? localImages
+        : (cloudImages.length ? cloudImages : localImages),
       specs: product.specs || localProduct?.specs || {}
     };
   }
