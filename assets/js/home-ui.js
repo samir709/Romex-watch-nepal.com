@@ -192,12 +192,8 @@ RomexStore.ready().then(() => {
 
   function render() {
     displayedProducts = [...RomexStore.products]
-      .filter(product => product.gender === 'women' && product.featured)
-      .sort((a, b) =>
-        Number(b.featured) - Number(a.featured) ||
-        new Date(a.created_at || 0) -
-        new Date(b.created_at || 0)
-      );
+      .filter(product => product.gender === 'women' && product.active !== false)
+      .sort((a, b) => Number(String(a.code || '').replace(/\D/g, '')) - Number(String(b.code || '').replace(/\D/g, '')));
 
     grid.innerHTML = displayedProducts.length
       ? displayedProducts.map(cardMarkup).join('')
@@ -224,10 +220,9 @@ RomexStore.ready().then(() => {
   }
 
   function scrollByGroup(direction) {
-    grid.scrollBy({
-      left: direction * grid.clientWidth,
-      behavior: 'smooth'
-    });
+    const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth);
+    const target = Math.min(maxScroll, Math.max(0, grid.scrollLeft + direction * grid.clientWidth));
+    grid.scrollTo({ left: target, behavior: 'smooth' });
   }
 
   document.querySelectorAll('[data-collection]').forEach(button => {
