@@ -107,11 +107,11 @@ window.ROMEX_PRODUCTS = [
     description: "A finely patterned ivory dial adds texture to this classic round gold-tone timepiece."},
 
   {
-    id:'romex-10', code:'R-10', name:"Romex Silver Blue Dial", collection:'silver', gender:'women',
+    id:'romex-10', code:'R-10', name:"Romex Sapphire Crystal", collection:'silver', gender:'women',
     mrp:4500, price:4500, stock:0, discount:0, featured:false,
     images:["assets/images/new-products/watch-1-1.webp", "assets/images/new-products/watch-1-2.webp", "assets/images/new-products/watch-1-3.webp"],
-    specs:{},
-    description:"A polished silver-tone bracelet paired with a deep blue dial."
+    specs:{"Movement":"Quartz","Case":"Round stainless steel","Strap":"Silver-tone link bracelet","Dial":"Deep blue with crystal-set bezel and date window"},
+    description:"A deep blue sunray dial, crystal-set bezel and polished silver-tone bracelet give this watch a crisp, dressy look."
   },
 
   {
