@@ -233,4 +233,49 @@ window.ROMEX_PRODUCTS = [
     specs:{Movement:"Quartz",Case:"Square gold-tone case",Strap:"Gold-tone multi-link bracelet",Dial:"Champagne"},
     description:"A square champagne dial with clean baton markers is matched with a broad gold-tone multi-link bracelet."
   }
+
+  ,
+  {
+    id:'romex-26', code:'R-26', name:"Aurelia Two-Tone Champagne", collection:"gold", gender:'women',
+    mrp:550, price:550, stock:0, discount:0, featured:false,
+    images:["assets/images/watches/R-26-01.webp","assets/images/watches/R-26-02.webp"],
+    specs:{"Movement":"Quartz","Case":"Round two-tone case","Strap":"Two-tone silver and gold link bracelet","Dial":"Champagne sunray"},
+    description:"A champagne sunray dial meets a polished two-tone bracelet for a balanced, refined everyday look."
+  },
+  {
+    id:'romex-27', code:'R-27', name:"Romex Gold Baton Classic", collection:"gold", gender:'women',
+    mrp:4800, price:4800, stock:0, discount:0, featured:false,
+    images:["assets/images/watches/R-27-01.webp","assets/images/watches/R-27-02.webp"],
+    specs:{"Movement":"Quartz","Case":"Round gold-tone case","Strap":"Gold-tone link bracelet","Dial":"Light champagne with baton markers"},
+    description:"A clean champagne dial with slim baton markers is framed by a polished gold-tone case and bracelet."
+  },
+  {
+    id:'romex-28', code:'R-28', name:"Romex Rose-Accent Steel", collection:"rose", gender:'women',
+    mrp:5000, price:5000, stock:0, discount:0, featured:false,
+    images:["assets/images/watches/R-28-01.webp","assets/images/watches/R-28-02.webp"],
+    specs:{"Movement":"Quartz","Case":"Round two-tone case","Strap":"Silver-tone link bracelet with rose-gold accents","Dial":"Light dial"},
+    description:"A bright dial and silver bracelet are finished with warm rose-gold accents for a subtle two-tone look."
+  },
+  {
+    id:'romex-29', code:'R-29', name:"Geneva Bordeaux Gold", collection:"rose", gender:'women',
+    mrp:4500, price:4500, stock:0, discount:0, featured:false,
+    images:["assets/images/watches/R-29-01.webp","assets/images/watches/R-29-02.webp"],
+    specs:{"Movement":"Quartz","Case":"Round gold-tone case","Strap":"Gold-tone link bracelet","Dial":"Burgundy sunray"},
+    description:"A deep burgundy dial adds rich colour to this classic round gold-tone watch and matching bracelet."
+  },
+  {
+    id:'romex-30', code:'R-30', name:"Romex Ivory Square Link", collection:"gold", gender:'women',
+    mrp:5500, price:5500, stock:0, discount:0, featured:false,
+    images:["assets/images/watches/R-30-01.webp","assets/images/watches/R-30-02.webp"],
+    specs:{"Movement":"Quartz","Case":"Square gold-tone case","Strap":"Gold-tone link bracelet","Dial":"Ivory"},
+    description:"A softly squared ivory dial and structured gold-tone bracelet give this watch a neat, architectural profile."
+  },
+  {
+    id:'romex-31', code:'R-31', name:"Hume Open-Link Champagne", collection:"gold", gender:'women',
+    mrp:4200, price:4200, stock:0, discount:0, featured:false,
+    images:["assets/images/watches/R-31-01.webp","assets/images/watches/R-31-02.webp"],
+    specs:{"Movement":"Quartz","Case":"Round gold-tone case","Strap":"Open-link gold-tone bracelet","Dial":"Champagne"},
+    description:"A warm champagne dial is paired with a distinctive open-link gold-tone bracelet for an elegant finish."
+  }
+
 ];
